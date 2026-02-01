@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Operations - Invoice Tool</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            /* High-quality warehouse background */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Top Flipkart Brand Header - Matching your image */
+        .brand-header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            background-color: #ffe11b; /* Exact Flipkart Yellow */
+            padding: 10px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .brand-header h1 {
+            color: #2874f0; /* Exact Flipkart Blue */
+            margin: 0;
+            font-size: 42px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -2px;
+        }
+
+        .instruction-text {
+            color: #333;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            width: 450px;
+            text-align: center;
+            border-top: 8px solid #2874f0;
+        }
+
+        .tool-title {
+            color: #2874f0;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .sub-text {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+            box-sizing: border-box;
+            transition: 0.3s;
+            background: #fdfdfd;
+        }
+
+        input:focus {
+            border-color: #2874f0;
+        }
+
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .fbf { background-color: #2874f0; }
+        .nfbf { background-color: #fb641b; }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Bottom Right Credits */
+        .credit-footer {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-right: 5px solid #fb641b;
+            text-align: right;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .credit-footer .name {
+            font-size: 13px;
+            font-weight: bold;
+            color: #222;
+            display: block;
+        }
+
+        .credit-footer .dept {
+            font-size: 11px;
+            color: #2874f0;
+            font-weight: bold;
+        }
+
+        .network-note {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="brand-header">
+        <h1>Flipkart</h1>
+        <div class="instruction-text">
+            Tracking Number used for FBF shipments invoice download | Order ID used for NFBF shipments invoice download
+        </div>
+    </div>
+
+    <div class="main-card">
+        <div class="tool-title">Internal Operations Kaizen</div>
+        <div class="sub-text">Invoice Automation Tool</div>
+        
+        <input type="text" id="mainInput" placeholder="Enter ID (Tracking or Order ID)">
+        
+        <div class="btn-stack">
+            <button onclick="process('FBF')" class="btn fbf">Download FBF Invoice</button>
+            <button onclick="process('NFBF')" class="btn nfbf">Download NFBF Invoice</button>
+        </div>
+
+        <p class="network-note">Secure connection required (Internal Network Only).</p>
+    </div>
+
+    <div class="credit-footer">
+        <span class="name">Created by Jyothish C Nair</span>
+        <span class="dept">Quality South</span>
+    </div>
+
+    <script>
+        function process(type) {
+            const val = document.getElementById('mainInput').value.trim();
+            if (!val) {
+                alert("Please enter a valid Shipment or Order ID.");
+                return;
+            }
+
+            let url = "";
+            if (type === 'FBF') {
+                url = "http://10.24.1.71/tms-routes-api/tms-proxy-sal/transport_ui/v1/invoice/download?shipment_id=" + val;
+            } else {
+                url = "http://10.24.3.22/customer_invoices/orders/" + val + "/document";
+            }
+
+            window.open(url, "_blank");
+        }
+    </script>
+</body>
+</html>
